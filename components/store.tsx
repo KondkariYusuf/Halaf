@@ -135,7 +135,7 @@ export function StoreProvider({ v, children }: { v: V; children: React.ReactNode
             {panel === "menu" && (
               <nav aria-label="Menu" className="mt-28 flex flex-col overflow-y-auto">
                 {themes[v].nav.map((n) => (
-                  <Link key={n.label} href={n.href} onClick={close} className={`border-b border-line py-14 leading-[1.05] text-bone transition hover:pl-8 ${themes[v].menu}`}>{n.label}</Link>
+                  <Link key={n.label} href={n.href} onClick={close} aria-current={path === n.href ? "page" : undefined} className={`border-b border-line py-14 leading-[1.05] text-bone transition hover:pl-8 aria-[current=page]:underline aria-[current=page]:decoration-1 aria-[current=page]:underline-offset-[.16em] ${themes[v].menu}`}>{n.label}</Link>
                 ))}
                 <button onClick={() => setPanel("account")} className="mt-18 self-start py-8 text-[14px]">Account</button>
                 <Link href="/" className="py-8 text-[13px] text-ash underline underline-offset-4">All homepages</Link>

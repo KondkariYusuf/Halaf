@@ -27,8 +27,8 @@ export default async function Shop({ params }: Props) {
             <em className="font-bold">{slug === "all" ? "The collection." : `${collections[slug].name}.`}</em> Loose denim and the few things that go with it, cut to be worn hard and kept long.
           </h1>
           <nav aria-label="More" className="flex gap-x-24 text-[14px] font-medium md:flex-col md:text-right">
-            <Link href="/v4/journal" className="py-6 hover:underline">About HALAF</Link>
-            <Link href="/v4/journal/pick-a-fit" className="py-6 hover:underline">Pick a fit</Link>
+            <Link href="/v4/fit" className="py-6 hover:underline">Fit guide</Link>
+            <Link href="/v4/lookbook" className="py-6 hover:underline">Lookbook</Link>
             <Link href="/v4/journal/wash-less" className="py-6 hover:underline">Denim care</Link>
           </nav>
         </Motion>

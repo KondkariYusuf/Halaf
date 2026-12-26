@@ -6,7 +6,10 @@ import { Left, Right } from "@/components/icons";
 import { Motion } from "./motion";
 import { catalog, figure, rupees } from "@/lib/data";
 
-const looks = ["vintage-jacket", "heavy-hoodie", "boxy-tee", "work-jacket", "wide-fit-denim"].map((id) => catalog.v4.find((p) => p.id === id)!);
+/* First piece picks the model, the rest is what else they wear from the shop. */
+const outfits = [["vintage-jacket", "wide-fit-denim"], ["heavy-hoodie", "cargo-denim"], ["boxy-tee", "baggy-denim"], ["work-jacket", "washed-loose-jean", "washed-cap"], ["wide-fit-denim"]]
+  .map((ids) => ids.map((id) => catalog.v4.find((p) => p.id === id)!));
+const looks = outfits.map((o) => o[0]);
 /* Two rounds of the five models, so there is always someone waiting off screen on both sides. */
 const ring = [...looks, ...looks];
 const mod = (a: number, n: number) => ((a % n) + n) % n;
@@ -32,13 +35,13 @@ export function Lineup() {
     return () => clearInterval(t);
   }, [running, at]);
 
-  const now = looks[mod(at, looks.length)];
+  const now = outfits[mod(at, outfits.length)];
   const btn = "grid size-46 place-items-center rounded-full border border-paper transition hover:bg-paper hover:text-ink";
   return (
-    <section ref={box} aria-labelledby="lineup-title" aria-roledescription="carousel" className="overflow-hidden pt-90 md:pt-130">
-      <Motion className="mo"><h2 id="lineup-title" className="px-20 text-center text-[clamp(52px,9vw,140px)] font-bold uppercase leading-[.88] tracking-[-.06em]">Worn<br />all week</h2></Motion>
+    <section ref={box} aria-labelledby="lineup-title" aria-roledescription="carousel" className="flex min-h-svh flex-col overflow-hidden pb-24 pt-84 md:pb-28">
+      <Motion className="mo"><h1 id="lineup-title" className="px-20 text-center text-[clamp(42px,6.4vw,100px)] font-bold uppercase leading-[.9] tracking-[-.06em]">Worn all week</h1></Motion>
 
-      <div onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} className="lineup relative mt-20 h-[clamp(430px,72svh,760px)] md:mt-10">
+      <div onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} className="lineup relative mt-18 min-h-400 flex-1">
         <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center gap-[min(58vw,34svh)] text-[min(34svh,42vw)] font-semibold leading-none md:gap-[36svh]"><i className="not-italic">(</i><i className="not-italic">)</i></span>
         {ring.map((p, k) => {
           const off = mod(k - at + 5, 10) - 5;
@@ -60,11 +63,12 @@ export function Lineup() {
         })}
       </div>
 
-      <div className="mt-26 flex flex-col items-center justify-between gap-22 px-20 md:flex-row md:px-28">
-        <p className="text-center text-[17px] md:text-left">
-          <Link href={`/v4/product/${now.id}`} className="font-medium underline underline-offset-4 transition hover:text-blue">{now.long}</Link>
-          <span className="ml-14 text-blue">{rupees(now.price)}</span>
-        </p>
+      <div className="mt-24 flex flex-col items-center justify-between gap-18 px-20 md:flex-row md:px-28">
+        <ul aria-label="Pieces in this look" className="flex min-h-54 flex-wrap content-center justify-center gap-x-28 gap-y-4 text-[16px] md:min-h-0 md:justify-start">
+          {now.map((p) => (
+            <li key={p.id}><Link href={`/v4/product/${p.id}`} className="font-medium underline underline-offset-4 transition hover:text-blue">{p.name}</Link><span className="ml-8 text-blue">{rupees(p.price)}</span></li>
+          ))}
+        </ul>
         <div className="flex gap-10">
           <button onClick={() => setAt((a) => a - 1)} aria-label="Previous look" className={btn}><Left className="size-18" /></button>
           <button onClick={() => setStopped((s) => !s)} aria-label={stopped ? "Play" : "Pause"} className={btn}>

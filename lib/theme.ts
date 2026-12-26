@@ -1,4 +1,5 @@
 import type { V } from "./data";
+import { pages } from "./pages";
 
 export type NavItem = { label: string; href: string };
 
@@ -44,7 +45,7 @@ export const themes: Record<V, Theme> = {
     name: "fs-16", add: "size-44 border border-bone/70 hover:bg-bone hover:text-ink desk:size-34",
   },
   v4: {
-    nav: nav("v4", [["Shop all", "/shop"], ["Denim", "/shop/denim"], ["Jackets", "/shop/jackets"], ["Tops", "/shop/tops"], ["Accessories", "/shop/accessories"], ["About and journal", "/journal"]]),
+    nav: pages,
     menu: "font-tight text-[34px] font-semibold tracking-[-.045em]",
     gutter: "md:px-28", font: "font-tight",
     band: "", bandPos: "",

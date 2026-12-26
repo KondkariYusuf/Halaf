@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui";
 import { categories } from "@/lib/data";
+import { pages } from "@/lib/pages";
 
 export function Footer() {
   const a = "py-8 transition hover:text-blue";
@@ -11,10 +12,7 @@ export function Footer() {
         {categories.map((c) => <Link key={c.slug} href={`/v4/shop/${c.slug}`} className={a}>{c.name}</Link>)}
       </nav>
       <nav aria-label="More" className="flex flex-col text-[15px]">
-        <Link href="/v4/shop" className={a}>Shop all</Link>
-        <Link href="/v4/journal" className={a}>About</Link>
-        <Link href="/v4/journal#posts" className={a}>Journal</Link>
-        <Link href="/v4/cart" className={a}>Cart</Link>
+        {pages.map((p) => <Link key={p.href} href={p.href} className={a}>{p.label}</Link>)}
       </nav>
     </footer>
   );
