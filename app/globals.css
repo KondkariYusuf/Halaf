@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/*
+  Numbers in class names are design pixels. Below `desk` one unit is 1px.
+  From `desk` up, each homepage scales the unit with the viewport, so the
+  layout keeps the exact proportions of its reference (see .v1 / .v2 / .v3).
+*/
+@theme {
+  --spacing: 1px;
+  --breakpoint-desk: 68.75rem;
+  --color-ink: #0c0c0b;
+  --color-coal: #131312;
+  --color-bone: #e6dcd0;
+  --color-paper: #f1ece4;
+  --color-ash: #a39d95;
+  --color-line: #45423e;
+  --font-logo: var(--f-logo), sans-serif;
+  --font-gothic: var(--f-gothic), Impact, sans-serif;
+  --font-archivo: var(--f-archivo), sans-serif;
+  --font-didone: var(--f-didone), serif;
+  --font-sans: var(--f-sans), sans-serif;
+  --font-round: var(--f-round), sans-serif;
+  --font-mono: var(--f-mono), monospace;
+}
+
+/* fs-12 = 12 design px, never smaller than 10 real px */
+@utility fs-* {
+  font-size: max(calc(var(--spacing) * --value(number)), 10px);
+}
+@utility stretch-* {
+  font-stretch: calc(--value(integer) * 1%);
+}
+
+/* League Gothic at its narrowest, thickened a touch to match the poster headline */
+@utility poster {
+  font-family: var(--font-gothic); font-stretch: 75%; letter-spacing: .004em;
+  -webkit-text-stroke: .006em currentColor;
+}
+
+@layer base {
+  html { background: var(--color-ink); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  .font-mono { font-weight: 300; }
+  body { font-weight: 350; color: var(--color-paper); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 2px solid var(--color-bone); outline-offset: 3px; }
+  ::selection { background: var(--color-bone); color: var(--color-ink); }
+}
+
+.v1, .v2, .v3 { position: relative; margin-inline: auto; max-width: 2000px; overflow-x: clip; }
+@media (min-width: 68.75rem) {
+  .v1 { --spacing: calc(min(100vw, 2000px) / 1199); }
+  .v2, .v3 { --spacing: calc(min(100vw, 2000px) / 1536); }
+}
+
+/* Shop pages use real pixels at every width */
+.shop { --spacing: 1px; }
+
+/* faint film grain over each page, as in the references */
+.grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 15; opacity: .5;
+  background: url("/images/grain.png");
+}
+
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
+
+.barcode {
+  background: repeating-linear-gradient(90deg, var(--color-ash) 0 1px, transparent 1px 3px, var(--color-ash) 3px 5px, transparent 5px 6px, var(--color-ash) 6px 7px, transparent 7px 10px, var(--color-ash) 10px 13px, transparent 13px 14px);
+}
+.perfs {
+  background: repeating-linear-gradient(180deg, transparent 0 calc(var(--spacing) * 8), #a79e92 calc(var(--spacing) * 8) calc(var(--spacing) * 25), transparent calc(var(--spacing) * 25) calc(var(--spacing) * 36));
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+.rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
