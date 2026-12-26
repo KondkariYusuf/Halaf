@@ -3,7 +3,7 @@
 /*
   Numbers in class names are design pixels. Below `desk` one unit is 1px.
   From `desk` up, each homepage scales the unit with the viewport, so the
-  layout keeps the exact proportions of its reference (see .v1 / .v2 / .v3).
+  layout keeps the exact proportions of its reference (see .v1 / .v3).
 */
 @theme {
   --spacing: 1px;
@@ -47,10 +47,10 @@
   ::selection { background: var(--color-bone); color: var(--color-ink); }
 }
 
-.v1, .v2, .v3 { position: relative; margin-inline: auto; max-width: 2000px; overflow-x: clip; }
+.v1, .v3 { position: relative; margin-inline: auto; max-width: 2000px; overflow-x: clip; }
 @media (min-width: 68.75rem) {
   .v1 { --spacing: calc(min(100vw, 2000px) / 1199); }
-  .v2, .v3 { --spacing: calc(min(100vw, 2000px) / 1536); }
+  .v3 { --spacing: calc(min(100vw, 2000px) / 1536); }
 }
 
 /* Shop pages use real pixels at every width */
@@ -67,9 +67,6 @@
 
 .barcode {
   background: repeating-linear-gradient(90deg, var(--color-ash) 0 1px, transparent 1px 3px, var(--color-ash) 3px 5px, transparent 5px 6px, var(--color-ash) 6px 7px, transparent 7px 10px, var(--color-ash) 10px 13px, transparent 13px 14px);
-}
-.perfs {
-  background: repeating-linear-gradient(180deg, transparent 0 calc(var(--spacing) * 8), #a79e92 calc(var(--spacing) * 8) calc(var(--spacing) * 25), transparent calc(var(--spacing) * 25) calc(var(--spacing) * 36));
 }
 
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }

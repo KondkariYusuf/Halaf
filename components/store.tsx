@@ -62,7 +62,7 @@ export function StoreProvider({ v, children }: { v: V; children: React.ReactNode
   const dialog = useRef<HTMLDialogElement>(null);
   const path = usePathname();
 
-  /* The bag lives in this browser and is shared by all three designs and open tabs. */
+  /* The bag lives in this browser and is shared by both designs and open tabs. */
   useEffect(() => {
     const sync = () => setSaved(load());
     sync();
@@ -138,7 +138,7 @@ export function StoreProvider({ v, children }: { v: V; children: React.ReactNode
                   <Link key={n.label} href={n.href} onClick={close} className="border-b border-line py-14 font-gothic text-[34px] uppercase leading-none text-bone transition hover:pl-8">{n.label}</Link>
                 ))}
                 <button onClick={() => setPanel("account")} className="mt-18 self-start py-8 text-[14px]">Account</button>
-                <Link href="/" className="py-8 text-[13px] text-ash underline underline-offset-4">All three homepages</Link>
+                <Link href="/" className="py-8 text-[13px] text-ash underline underline-offset-4">Both homepages</Link>
               </nav>
             )}
 
@@ -199,11 +199,11 @@ export function HeaderIcons({ className = "", icon = "size-17", menuOnDesktop = 
   );
 }
 
-export function AddButton({ product, className = "", children }: { product: Product; className?: string; children?: React.ReactNode }) {
+export function AddButton({ product, className = "" }: { product: Product; className?: string }) {
   const { add } = useStore();
   return (
     <button onClick={() => add(product)} aria-label={`Add ${product.name} to bag`} className={`grid shrink-0 place-items-center rounded-full transition active:scale-90 ${className}`}>
-      {children ?? <Plus className="size-1/2" />}
+      <Plus className="size-1/2" />
     </button>
   );
 }

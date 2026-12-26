@@ -31,9 +31,7 @@ export default async function Shop({ params }: Props) {
         <Image src={t.band} alt="" fill priority sizes="(min-width:1100px) 100vw, 200vw" className={`object-cover opacity-60 ${t.bandPos}`} />
         <div className="absolute inset-0 bg-[linear-gradient(0deg,#0c0c0b,transparent_75%),linear-gradient(180deg,#0c0c0bcc,transparent_35%)]" />
         <h1 className={`relative ${t.title}`}>
-          {v === "v2"
-            ? <>The <em className="block font-didone text-[.92em] font-medium leading-[.86] tracking-[-.055em] text-bone">{slug === "all" ? "Collection" : name}</em></>
-            : slug === "all" ? "Shop all" : name}
+          {slug === "all" ? "Shop all" : name}
         </h1>
       </div>
 

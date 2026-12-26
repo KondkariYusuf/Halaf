@@ -9,7 +9,7 @@ type Theme = {
   band: string; bandPos: string;
   title: string; h2: string; label: string; small: string;
   solid: string; outline: string; chip: string; chipOn: string;
-  card: string; media: string; stage: string; name: string; add: string;
+  media: string; stage: string; name: string; add: string;
 };
 
 const nav = (v: V, items: [string, string][]) => items.map(([label, to]) => ({ label, href: `/${v}${to}` }));
@@ -24,22 +24,9 @@ export const themes: Record<V, Theme> = {
     label: "font-mono uppercase tracking-[.04em] fs-12.5", small: "font-mono fs-12.5 text-ash",
     solid: "bg-bone text-ink uppercase font-medium hover:bg-white", outline: "border border-bone/70 uppercase hover:bg-bone hover:text-ink",
     chip: "font-mono uppercase tracking-[.04em] fs-13", chipOn: "border-bone text-paper",
-    card: "", media: "aspect-square rounded-[8px] border border-line bg-[radial-gradient(circle_at_50%_60%,#3a332c,#15120f_75%)]",
+    media: "aspect-square rounded-[8px] border border-line bg-[radial-gradient(circle_at_50%_60%,#3a332c,#15120f_75%)]",
     stage: "aspect-square rounded-[8px] border border-line bg-[radial-gradient(circle_at_50%_60%,#3a332c,#15120f_75%)]",
     name: "uppercase fs-14", add: "size-44 border border-bone/70 hover:bg-bone hover:text-ink desk:size-34",
-  },
-  v2: {
-    nav: nav("v2", [["New Arrivals", "/shop"], ["Collections +", "/shop"], ["Denim", "/shop/denim"], ["Tops", "/shop/tops"], ["Essentials", "/shop/essentials"]]),
-    gutter: "desk:px-[min(4.5vw,90px)]", font: "font-sans",
-    band: "/images/b-mount.webp", bandPos: "object-bottom",
-    title: "font-archivo font-black uppercase leading-[.82] stretch-110 tracking-[-.07em] text-paper text-[clamp(56px,8.6vw,132px)]",
-    h2: "font-archivo font-extrabold uppercase leading-[.92] stretch-68 tracking-[-.02em] [word-spacing:.1em] text-[clamp(38px,3.6vw,56px)]",
-    label: "uppercase tracking-[.05em] fs-13", small: "font-mono fs-12.5 text-ash",
-    solid: "bg-bone text-ink uppercase font-medium hover:bg-white", outline: "border border-white/25 uppercase hover:bg-bone hover:text-ink",
-    chip: "uppercase tracking-[.05em] fs-13.5", chipOn: "border-bone text-paper",
-    card: "rounded-[14px] border border-white/15 bg-white/[.05] p-10 sm:p-14", media: "aspect-square rounded-[8px]",
-    stage: "aspect-square rounded-[14px] border border-white/15 bg-white/[.05]",
-    name: "font-mono uppercase fs-13.5", add: "size-44 bg-white text-ink hover:bg-bone",
   },
   v3: {
     nav: nav("v3", [["New Arrivals", "/shop"], ["Denim", "/shop/denim"], ["T-Shirts", "/shop/t-shirts"], ["Hoodies", "/shop/hoodies"], ["Essentials", "/shop/essentials"], ["About", "#fabric"]]),
@@ -50,7 +37,7 @@ export const themes: Record<V, Theme> = {
     label: "fs-15", small: "fs-14 text-ash",
     solid: "bg-bone text-ink font-medium hover:bg-white", outline: "border border-bone/60 hover:bg-bone hover:text-ink",
     chip: "fs-15.5", chipOn: "border-bone text-paper",
-    card: "", media: "aspect-[5/7] rounded-[12px] bg-[linear-gradient(180deg,#8d857c,#a79f96)]",
+    media: "aspect-[5/7] rounded-[12px] bg-[linear-gradient(180deg,#8d857c,#a79f96)]",
     stage: "aspect-[4/5] rounded-[12px] bg-[linear-gradient(180deg,#8d857c,#a79f96)]",
     name: "fs-16", add: "size-44 border border-bone/70 hover:bg-bone hover:text-ink desk:size-34",
   },

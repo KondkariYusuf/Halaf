@@ -1,4 +1,4 @@
-export const versions = ["v1", "v2", "v3"] as const;
+export const versions = ["v1", "v3"] as const;
 export type V = (typeof versions)[number];
 
 export type Product = {
@@ -35,11 +35,10 @@ const build = (v: V): Product[] => seeds.map(({ photo, cut, more, long, ...s }) 
   return { ...s, long: long ?? s.name, img: I(shots[0]), cutout: !photo, gallery: [...shots, ...more].map(I) };
 });
 
-export const catalog: Record<V, Product[]> = { v1: build("v1"), v2: build("v2"), v3: build("v3") };
+export const catalog: Record<V, Product[]> = { v1: build("v1"), v3: build("v3") };
 const pick = (v: V, ids: string[]) => ids.map((id) => catalog[v].find((p) => p.id === id)!);
 
 export const homeSeries = (v: V) => pick(v, ["baggy-denim", "cargo-denim", "wide-fit-denim", "work-jacket", "heavy-hoodie", "boxy-tee"]);
-export const cardProducts = pick("v2", ["vintage-jacket", "heavy-hoodie", "boxy-tee", "work-jacket"]);
 export const isCutout = (src: string) => /cut-|b-jacket/.test(src);
 
 export const categories = [
@@ -50,11 +49,10 @@ export const categories = [
   { name: "Accessories", slug: "accessories", img: I("cut-cap") },
 ];
 
-/* Every collection URL: /v1/shop, /v1/shop/denim, ... `tops` and `essentials` serve menu links. */
+/* Every collection URL: /v1/shop, /v1/shop/denim, ... `essentials` serves a menu link. */
 export const collections: Record<string, { name: string; cats: string[] | null }> = {
   all: { name: "All", cats: null },
   ...Object.fromEntries(categories.map((c) => [c.slug, { name: c.name, cats: [c.slug] }])),
-  tops: { name: "Tops", cats: ["t-shirts", "hoodies"] },
   essentials: { name: "Essentials", cats: ["t-shirts", "hoodies", "accessories"] },
 };
 export const inCollection = (v: V, slug: string) => {

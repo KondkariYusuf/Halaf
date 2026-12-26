@@ -11,7 +11,6 @@ export const Plus = (p: P) => <S {...p}><path d="M12 4v16M4 12h16" /></S>;
 export const Right = (p: P) => <S {...p}><path d="M1 12h21M15 5l7 7-7 7" /></S>;
 export const Left = (p: P) => <S {...p}><path d="M23 12H2M9 5l-7 7 7 7" /></S>;
 export const UpRight = (p: P) => <S {...p} w={1.8}><path d="M4 20 20 4M7 4h13v13" /></S>;
-export const DownRight = (p: P) => <S {...p} w={1.8}><path d="m4 4 16 16M20 7v13H7" /></S>;
 export const Globe = (p: P) => <S {...p}><ellipse cx="12" cy="12" rx="11" ry="9" /><ellipse cx="12" cy="12" rx="5" ry="9" /><path d="M1 12h22M3 7.500h18M3 16.500h18M12 3v18" /></S>;
 
 export const Cross = ({ className = "" }: P) => (
