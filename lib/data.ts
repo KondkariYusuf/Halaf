@@ -1,5 +1,6 @@
+/* v1 and v3 share the dark pages in app/[v]. v4 is the light design in app/v4. */
 export const versions = ["v1", "v3"] as const;
-export type V = (typeof versions)[number];
+export type V = (typeof versions)[number] | "v4";
 
 export type Product = {
   id: string; name: string; long: string; price: number; cat: string;
@@ -29,17 +30,25 @@ const seeds: Seed[] = [
   { id: "washed-cap", name: "Washed Cap", price: 899, cat: "accessories", cut: "cut-cap", more: [], sizes: ["One size"], blurb: "A soft six panel cap in washed grey with a curved brim.", details: ["Unstructured crown", "Washed grey", "Adjustable back"] },
 ];
 
+/* Which v4 model wears each product. Figures come as v4-mN-stand and v4-mN-pose. */
+export const wornBy: Record<string, string> = {
+  "baggy-denim": "v4-m3", "cargo-denim": "v4-m2", "wide-fit-denim": "v4-m5", "washed-loose-jean": "v4-m4",
+  "vintage-jacket": "v4-m1", "work-jacket": "v4-m4", "heavy-hoodie": "v4-m2", "boxy-tee": "v4-m3", "washed-cap": "v4-m4",
+};
+export const figure = (id: string, pose: "stand" | "pose") => I(`${wornBy[id]}-${pose}`);
+
 const build = (v: V): Product[] => seeds.map(({ photo, cut, more, long, ...s }) => {
-  const [a, b] = v === "v3" ? ["c", "a"] : ["a", "c"];
+  const [a, b] = v === "v1" ? ["a", "c"] : ["c", "a"];
   const shots = photo ? [`${a}-${photo}`, `${b}-${photo}`] : [cut!];
-  return { ...s, long: long ?? s.name, img: I(shots[0]), cutout: !photo, gallery: [...shots, ...more].map(I) };
+  const worn = v === "v4" ? [`${wornBy[s.id]}-stand`] : [];
+  return { ...s, long: long ?? s.name, img: I(shots[0]), cutout: !photo, gallery: [shots[0], ...worn, ...shots.slice(1), ...more].map(I) };
 });
 
-export const catalog: Record<V, Product[]> = { v1: build("v1"), v3: build("v3") };
+export const catalog: Record<V, Product[]> = { v1: build("v1"), v3: build("v3"), v4: build("v4") };
 const pick = (v: V, ids: string[]) => ids.map((id) => catalog[v].find((p) => p.id === id)!);
 
 export const homeSeries = (v: V) => pick(v, ["baggy-denim", "cargo-denim", "wide-fit-denim", "work-jacket", "heavy-hoodie", "boxy-tee"]);
-export const isCutout = (src: string) => /cut-|b-jacket/.test(src);
+export const isCutout = (src: string) => /cut-|b-jacket|v4-m/.test(src);
 
 export const categories = [
   { name: "Denim", slug: "denim", img: I("cut-jeans") },
@@ -49,10 +58,11 @@ export const categories = [
   { name: "Accessories", slug: "accessories", img: I("cut-cap") },
 ];
 
-/* Every collection URL: /v1/shop, /v1/shop/denim, ... `essentials` serves a menu link. */
+/* Every collection URL: /v1/shop, /v1/shop/denim, ... `tops` and `essentials` serve menu links. */
 export const collections: Record<string, { name: string; cats: string[] | null }> = {
   all: { name: "All", cats: null },
   ...Object.fromEntries(categories.map((c) => [c.slug, { name: c.name, cats: [c.slug] }])),
+  tops: { name: "Tops", cats: ["t-shirts", "hoodies"] },
   essentials: { name: "Essentials", cats: ["t-shirts", "hoodies", "accessories"] },
 };
 export const inCollection = (v: V, slug: string) => {

@@ -17,7 +17,7 @@ export function V3Hero() {
     <section aria-label="Highlights" className="relative flex min-h-[max(600px,90svh)] flex-col justify-end overflow-hidden bg-[#171c20] desk:block desk:h-547 desk:min-h-0">
       {slides.map((x, n) => (
         <div key={x.img} aria-hidden={n !== i} className={`absolute inset-0 transition-opacity duration-700 ${"low" in x ? "desk:top-2 desk:[mask-image:linear-gradient(180deg,transparent,#000_12%)]" : ""} ${n === i ? "opacity-100" : "opacity-0"}`}>
-          <Image src={x.img} alt={n === i ? x.alt : ""} fill priority={n === 0} quality={88} sizes="(min-width:1100px) 100vw, 240vw" className={`object-cover ${x.pos}`} />
+          <Image src={x.img} alt={n === i ? x.alt : ""} fill preload={n === 0} quality={88} sizes="(min-width:1100px) 100vw, 240vw" className={`object-cover ${x.pos}`} />
         </div>
       ))}
       <div className="absolute inset-0 bg-[linear-gradient(0deg,#0c0c0b_8%,#0c0c0bb3_38%,transparent_62%),linear-gradient(180deg,#0c0c0b99,transparent_18%)] desk:bg-[linear-gradient(90deg,#0e1012e6,#0e101299_18%,transparent_36%),linear-gradient(270deg,#0e0e0e99,transparent_26%)]" />

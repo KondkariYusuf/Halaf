@@ -18,7 +18,7 @@ export function V1Hero() {
     <section aria-label="Collections" className="relative flex min-h-[max(620px,92svh)] flex-col justify-end overflow-hidden desk:block desk:h-539 desk:min-h-0">
       {slides.map((x, n) => (
         <div key={x.img} aria-hidden={n !== i} className={`absolute transition-opacity duration-700 ${n === i ? "opacity-100" : "opacity-0"} ${x.scene ? "inset-x-0 top-56 h-[62%] desk:left-98 desk:right-auto desk:top-46 desk:h-493 desk:w-986" : "inset-0"}`}>
-          <Image src={x.img} alt={n === i ? x.alt : ""} fill priority={n === 0} quality={88} sizes={x.scene ? "(min-width:1100px) 90vw, 220vw" : "100vw"} className={`object-cover ${x.scene ? "object-[52%_50%] [mask-image:linear-gradient(0deg,transparent,#000_32%)] desk:[mask-image:linear-gradient(90deg,transparent,#000_16%,#000_90%,transparent)]" : "opacity-60"}`} />
+          <Image src={x.img} alt={n === i ? x.alt : ""} fill preload={n === 0} quality={88} sizes={x.scene ? "(min-width:1100px) 90vw, 220vw" : "100vw"} className={`object-cover ${x.scene ? "object-[52%_50%] [mask-image:linear-gradient(0deg,transparent,#000_32%)] desk:[mask-image:linear-gradient(90deg,transparent,#000_16%,#000_90%,transparent)]" : "opacity-60"}`} />
         </div>
       ))}
       <div className="absolute inset-0 bg-[linear-gradient(0deg,#0c0c0b_22%,#0c0c0b99_44%,transparent_64%)] desk:bg-[linear-gradient(90deg,#0c0c0bd9,transparent_30%),linear-gradient(0deg,#0c0c0b80,transparent_12%)]" />

@@ -4,7 +4,7 @@ import { themes } from "@/lib/theme";
 import { Logo, SiteHeader } from "./ui";
 
 /* Header, footer and page width for the shop pages. `shop` resets the unit to real pixels. */
-export function ShopShell({ v, children }: { v: V; children: React.ReactNode }) {
+export function ShopShell({ v, children }: { v: "v1" | "v3"; children: React.ReactNode }) {
   const t = themes[v];
   return (
     <div className={`${v} grain min-h-dvh bg-ink ${t.font}`}>

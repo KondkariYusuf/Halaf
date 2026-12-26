@@ -62,7 +62,7 @@ export function StoreProvider({ v, children }: { v: V; children: React.ReactNode
   const dialog = useRef<HTMLDialogElement>(null);
   const path = usePathname();
 
-  /* The bag lives in this browser and is shared by both designs and open tabs. */
+  /* The bag lives in this browser and is shared by every design and open tabs. */
   useEffect(() => {
     const sync = () => setSaved(load());
     sync();
@@ -135,10 +135,10 @@ export function StoreProvider({ v, children }: { v: V; children: React.ReactNode
             {panel === "menu" && (
               <nav aria-label="Menu" className="mt-28 flex flex-col overflow-y-auto">
                 {themes[v].nav.map((n) => (
-                  <Link key={n.label} href={n.href} onClick={close} className="border-b border-line py-14 font-gothic text-[34px] uppercase leading-none text-bone transition hover:pl-8">{n.label}</Link>
+                  <Link key={n.label} href={n.href} onClick={close} className={`border-b border-line py-14 leading-[1.05] text-bone transition hover:pl-8 ${themes[v].menu}`}>{n.label}</Link>
                 ))}
                 <button onClick={() => setPanel("account")} className="mt-18 self-start py-8 text-[14px]">Account</button>
-                <Link href="/" className="py-8 text-[13px] text-ash underline underline-offset-4">Both homepages</Link>
+                <Link href="/" className="py-8 text-[13px] text-ash underline underline-offset-4">All homepages</Link>
               </nav>
             )}
 
@@ -154,7 +154,7 @@ export function StoreProvider({ v, children }: { v: V; children: React.ReactNode
                   ))}
                 </ul>
                 <p className="flex justify-between py-18 text-[15px]"><span>Subtotal</span><span>{rupees(store.total)}</span></p>
-                <Link href={`/${v}/cart`} onClick={close} className="grid h-48 place-items-center bg-bone text-[14px] font-medium text-ink transition hover:bg-white">View bag</Link>
+                <Link href={`/${v}/cart`} onClick={close} className="grid h-48 place-items-center bg-bone text-[14px] font-medium text-ink transition hover:opacity-85">View bag</Link>
               </>
             ))}
 

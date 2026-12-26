@@ -17,7 +17,7 @@ export function CartView() {
     </div>
   );
 
-  const step = "grid size-44 place-items-center transition hover:text-white disabled:opacity-35";
+  const step = "grid size-44 place-items-center transition hover:text-ash disabled:opacity-35";
   return (
     <div className="mt-24 grid gap-40 desk:mt-34 desk:grid-cols-[minmax(0,1fr)_340px] desk:gap-[6vw]">
       <ul className="border-t border-line">

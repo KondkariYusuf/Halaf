@@ -14,7 +14,7 @@ const look = {
   v3: { bar: "inset-x-0 px-20 desk:h-72 desk:pl-79 desk:pr-70", logo: "desk:fs-25", nav: "left-465 gap-53 fs-14.5", gap: "desk:gap-25", icon: "size-21 desk:size-23" },
 };
 
-export function SiteHeader({ v }: { v: V }) {
+export function SiteHeader({ v }: { v: "v1" | "v3" }) {
   const l = look[v];
   return (
     <header className={`absolute top-0 z-20 flex h-60 items-center justify-between ${l.bar}`}>

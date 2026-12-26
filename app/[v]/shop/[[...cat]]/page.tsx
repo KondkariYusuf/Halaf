@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Shop({ params }: Props) {
   const { v: raw, cat } = await params;
-  const v = raw as V;
+  const v = raw as "v1" | "v3";
   const t = themes[v];
   const slug = cat?.[0] ?? "all";
   const name = collections[slug].name;
@@ -28,7 +28,7 @@ export default async function Shop({ params }: Props) {
   return (
     <ShopShell v={v}>
       <div className={`relative flex min-h-300 items-end overflow-hidden px-20 pb-28 pt-100 desk:min-h-[min(29vw,520px)] desk:pb-36 ${t.gutter}`}>
-        <Image src={t.band} alt="" fill priority sizes="(min-width:1100px) 100vw, 200vw" className={`object-cover opacity-60 ${t.bandPos}`} />
+        <Image src={t.band} alt="" fill preload sizes="(min-width:1100px) 100vw, 200vw" className={`object-cover opacity-60 ${t.bandPos}`} />
         <div className="absolute inset-0 bg-[linear-gradient(0deg,#0c0c0b,transparent_75%),linear-gradient(180deg,#0c0c0bcc,transparent_35%)]" />
         <h1 className={`relative ${t.title}`}>
           {slug === "all" ? "Shop all" : name}

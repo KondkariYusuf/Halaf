@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const { v: raw, id } = await params;
-  const v = raw as V;
+  const v = raw as "v1" | "v3";
   const t = themes[v];
   const p = catalog[v].find((x) => x.id === id)!;
   const others = catalog[v].filter((x) => x.id !== id);

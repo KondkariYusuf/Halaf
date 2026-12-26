@@ -31,7 +31,7 @@ export function ProductView({ v, p }: { v: V; p: Product }) {
     <div className="mt-14 grid gap-30 desk:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] desk:gap-[5vw]">
       <div className="self-start desk:flex desk:flex-row-reverse desk:gap-14">
         <div className={`relative flex-1 overflow-hidden ${t.stage}`}>
-          <Image key={src} src={src} alt={p.long} fill priority quality={88} sizes="(min-width:1100px) 48vw, 100vw" className={`rise ${isCutout(src) ? "object-contain p-[9%]" : "object-cover object-[50%_82%]"}`} />
+          <Image key={src} src={src} alt={p.long} fill preload quality={88} sizes="(min-width:1100px) 48vw, 100vw" className={`rise ${isCutout(src) ? "object-contain p-[9%]" : "object-cover object-[50%_82%]"}`} />
         </div>
         {p.gallery.length > 1 && (
           <ul className="mt-10 flex gap-10 desk:mt-0 desk:flex-col">
@@ -57,11 +57,11 @@ export function ProductView({ v, p }: { v: V; p: Product }) {
             {p.sizes.map((s) => (
               <label key={s} className="relative cursor-pointer">
                 <input type="radio" name="size" value={s} checked={size === s} onChange={() => { setSize(s); setMissing(false); }} className="peer absolute inset-0 size-full cursor-pointer opacity-0" />
-                <span className={`grid h-48 min-w-56 place-items-center border px-14 text-[15px] transition peer-checked:border-bone peer-checked:bg-bone peer-checked:text-ink peer-hover:border-bone peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-bone ${missing ? "border-[#e08b6d]" : "border-ash/60"} ${v === "v1" ? "" : "rounded-[8px]"}`}>{s}</span>
+                <span className={`grid h-48 min-w-56 place-items-center border px-14 text-[15px] transition peer-checked:border-bone peer-checked:bg-bone peer-checked:text-ink peer-hover:border-bone peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-bone ${missing ? "border-err" : "border-ash/60"} ${v === "v1" ? "" : "rounded-[8px]"}`}>{s}</span>
               </label>
             ))}
           </div>
-          {missing && <p id="size-error" role="alert" className="mt-10 text-[14px] text-[#f0a58a]">Choose a size to add this to your bag.</p>}
+          {missing && <p id="size-error" role="alert" className="mt-10 text-[14px] text-err">Choose a size to add this to your bag.</p>}
         </fieldset>
 
         <button onClick={submit} className={`mt-24 h-54 w-full text-[15px] transition active:scale-[.99] sm:max-w-400 ${t.solid}`}>Add to bag</button>

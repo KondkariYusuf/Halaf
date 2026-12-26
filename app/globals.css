@@ -14,6 +14,8 @@
   --color-paper: #f1ece4;
   --color-ash: #a39d95;
   --color-line: #45423e;
+  --color-blue: #2546b8;
+  --color-err: #f0a58a;
   --font-logo: var(--f-logo), sans-serif;
   --font-gothic: var(--f-gothic), Impact, sans-serif;
   --font-archivo: var(--f-archivo), sans-serif;
@@ -21,7 +23,12 @@
   --font-sans: var(--f-sans), sans-serif;
   --font-round: var(--f-round), sans-serif;
   --font-mono: var(--f-mono), monospace;
+  --font-tight: sans-serif;
+  --font-script: cursive;
 }
+
+/* side-by-side hero: wide enough and clearly landscape. Phones and upright tablets stack it. */
+@custom-variant split (@media (min-width: 48rem) and (min-aspect-ratio: 6/5));
 
 /* fs-12 = 12 design px, never smaller than 10 real px */
 @utility fs-* {
@@ -53,6 +60,17 @@
   .v3 { --spacing: calc(min(100vw, 2000px) / 1536); }
 }
 
+/* v4 is light: the shared tokens swap, so the bag, product and cart views follow */
+.light {
+  --color-ink: #f4f3f0; --color-coal: #e6e4df; --color-bone: #151515; --color-paper: #151515;
+  --color-ash: #67645f; --color-line: #d2cfc9; --color-err: #b23c1b;
+  --font-tight: var(--f-tight), "Helvetica Neue", Arial, sans-serif;
+  --font-script: var(--f-script), cursive;
+  background: var(--color-ink); color: var(--color-paper); font-family: var(--font-tight); font-weight: 400;
+}
+.light :is(h1, h2) { word-spacing: .08em; }
+html:has(.light) { background: #f4f3f0; }
+
 /* Shop pages use real pixels at every width */
 .shop { --spacing: 1px; }
 
@@ -71,6 +89,47 @@
 
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 .rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+
+/* Hero photo: --p runs 0 to 1 with scroll and uncovers the other half */
+.reveal { clip-path: inset(0 0 calc(44% * (1 - var(--p, 0))) 0); }
+@media (min-width: 48rem) and (min-aspect-ratio: 6/5) {
+  .reveal { clip-path: inset(0 calc(50% * (1 - var(--p, 0))) 0 0); }
+  .reveal img { object-position: calc(14% + 36% * var(--p, 0)) 50%; }
+}
+
+/* Distance between neighbours in the v4 model line-up */
+.lineup { --gap: 62vw; }
+@media (min-width: 768px) { .lineup { --gap: clamp(340px, 29vw, 520px); } }
+
+/* Book arc on the journal */
+.fan { --bw: clamp(200px, min(19vw, 40svh), 480px); height: calc(var(--bw) * 1.34); }
+@media (max-aspect-ratio: 1/1) { .fan { --bw: clamp(200px, min(70vw, 32svh), 420px); } }
+
+/* Entrances, modelled on the references: text comes into focus, the script line is drawn from the
+   top while the capitals below it settle and darken. Only when motion and scripts are allowed. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-mo="0"].mo, [data-mo="0"] .mo, .fan[data-on="false"] { opacity: 0; }
+  [data-mo="1"].mo, [data-mo="1"] .mo { animation: focus-in .85s cubic-bezier(.25,.6,.25,1) var(--d, 0s) both; }
+  [data-mo="1"] .mo-script { animation: draw .62s cubic-bezier(.45,.05,.4,1) var(--d, 0s) both; }
+  [data-mo="1"] .mo-ink { animation: ink 1.1s cubic-bezier(.3,.5,.4,1) var(--d, 0s) both; }
+  .fan[data-on="true"] { animation: focus-in .7s cubic-bezier(.25,.6,.25,1) both; }
+  .nav-in { animation: focus-in .6s ease-out both; }
+}
+@keyframes focus-in { from { opacity: 0; filter: blur(14px); } 45% { opacity: .85; } to { opacity: 1; filter: blur(0); } }
+@keyframes draw { from { clip-path: inset(-20% -25% 105% -25%); } to { clip-path: inset(-20% -25% -40% -25%); } }
+@keyframes ink { from { opacity: 0; transform: translateY(-.13em); } 28% { opacity: .22; } 45% { transform: none; } to { opacity: 1; transform: none; } }
+
+/* Hands rise, jeans drop into them, then the open hands swap for the closed grip */
+.catch > * { opacity: 0; }
+.catch[data-on="true"] .held { opacity: 1; animation: grip .1s linear 1.96s both; }
+.catch[data-on="true"] .hands { animation: hands-up .95s cubic-bezier(.16,.84,.3,1) .5s both, let-go .08s linear 2.04s forwards; }
+.catch[data-on="true"] .jeans { animation: drop .62s cubic-bezier(.5,0,.9,.6) 1.34s both, let-go .08s linear 2.04s forwards; }
+.catch[data-on="true"] { animation: dip .62s cubic-bezier(.3,.7,.3,1) 1.96s; }
+@keyframes hands-up { from { opacity: 0; transform: translateY(70%); filter: blur(16px); } 35% { opacity: 1; } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes drop { from { opacity: 1; transform: translateY(-125svh) rotate(-9deg); } to { opacity: 1; transform: none; } }
+@keyframes grip { from { opacity: 0; } to { opacity: 1; } }
+@keyframes let-go { to { opacity: 0; } }
+@keyframes dip { 28% { transform: translateY(4.5%); } 62% { transform: translateY(-1%); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
